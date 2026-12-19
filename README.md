@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Diggsfield
 
-## Getting Started
+A team workspace for creating video, images, and voice with AI.
 
-First, run the development server:
+**Live site:** [web-production-b7a8915a.up.railway.app](https://web-production-b7a8915a.up.railway.app/)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+![Diggsfield Explore page](docs/screenshots/explore.png)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Features
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Video:** Generate clips from prompts with Seedance Fast, Grok Imagine Lite, or HappyWan.
+- **Image to video:** Animate an uploaded PNG.
+- **Motion transfer:** Upload an MP4 and use its movement and camera path to guide a new scene.
+- **Images and voice:** Generate still images with Recraft or FLUX, and speech with OpenAI TTS.
+- **Teams:** Clerk organizations, a shared credit balance, and a Team subscription plan. Generation costs are estimated before submission and recorded in a Postgres ledger.
+- **Durable creations:** Trigger.dev runs generation tasks; Railway Postgres stores creation history and Railway object storage holds source and output files.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Video | Image to video |
+| --- | --- |
+| ![Video creation screen](docs/screenshots/video.png) | ![Image to video screen](docs/screenshots/image-to-video.png) |
+| Motion transfer | Image generation |
+| ![Motion transfer screen](docs/screenshots/motion.png) | ![Image creation screen](docs/screenshots/image.png) |
+| Voice generation | |
+| ![Voice creation screen](docs/screenshots/voice.png) | |
 
-## Learn More
+## Run locally
 
-To learn more about Next.js, take a look at the following resources:
+Install dependencies with `npm install`, configure `.env.local`, then run `npm run dev` and `npx trigger.dev@latest dev` in separate terminals. The local app uses the same Railway Postgres database and object storage as the deployed site.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Required environment variables: `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`, `AI_GATEWAY_API_KEY`, `TRIGGER_SECRET_KEY`, `DATABASE_URL`, `S3_ENDPOINT`, `S3_REGION`, `S3_BUCKET`, `S3_ACCESS_KEY_ID`, and `S3_SECRET_ACCESS_KEY`. Keep keys in `.env.local`, which is gitignored. The Trigger.dev deployment also needs the database, storage, and AI Gateway variables.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The live site currently uses a **Clerk development instance** for authentication and test billing. A production Clerk instance is needed before accepting real team payments.
