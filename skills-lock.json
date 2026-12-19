@@ -20,6 +20,13 @@
       "skillPath": "skills/shadcn/SKILL.md",
       "source": "shadcn-ui/ui",
       "sourceType": "github"
+    },
+    "use-railway": {
+      "commit": "a4064f24f16d856f74d4183abacb876533776c82",
+      "computedHash": "579892d53c5f6b4832f656eeae0d1f9217ae1210813c6007fe0a9af98cba1fb5",
+      "skillPath": "plugins/railway/skills/use-railway/SKILL.md",
+      "source": "railwayapp/railway-skills",
+      "sourceType": "github"
     }
   },
   "version": 2
